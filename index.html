@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peringatan Virus!</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    animation: flicker 0.1s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+  }
+
+  .glitch {
+    position: absolute;
+    font-size: 2em;
+    color: lime;
+    animation: glitch 0.2s infinite;
+    white-space: nowrap;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .glitch::before {
+    animation: glitchTop 0.2s infinite linear alternate-reverse;
+    color: white;
+    clip: rect(0, 9999px, 0, 0);
+  }
+
+  .glitch::after {
+    animation: glitchBottom 0.2s infinite linear alternate-reverse;
+    color: #aaffaa;
+    clip: rect(0, 9999px, 0, 0);
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0,0); }
+    10% { transform: translate(-3px,2px); }
+    20% { transform: translate(3px,-2px); }
+    30% { transform: translate(-2px,2px); }
+    40% { transform: translate(2px,-2px); }
+    50% { transform: translate(-1px,1px); }
+    60% { transform: translate(1px,-1px); }
+    70% { transform: translate(-2px,2px); }
+    80% { transform: translate(2px,-2px); }
+    90% { transform: translate(-3px,3px); }
+    100% { transform: translate(0,0); }
+  }
+
+  @keyframes glitchTop {
+    0% { clip: rect(0,9999px,0,0); }
+    20% { clip: rect(2px,9999px,25px,0); }
+    40% { clip: rect(5px,9999px,30px,0); }
+    60% { clip: rect(10px,9999px,40px,0); }
+    80% { clip: rect(8px,9999px,35px,0); }
+    100% { clip: rect(0,9999px,0,0); }
+  }
+
+  @keyframes glitchBottom {
+    0% { clip: rect(0,9999px,0,0); }
+    20% { clip: rect(25px,9999px,50px,0); }
+    40% { clip: rect(30px,9999px,55px,0); }
+    60% { clip: rect(35px,9999px,60px,0); }
+    80% { clip: rect(40px,9999px,65px,0); }
+    100% { clip: rect(0,9999px,0,0); }
+  }
+
+  .click-link {
+    position: absolute;
+    display: inline-block;
+    padding: 15px 25px;
+    background: red;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.2em;
+    border: 2px solid white;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .click-link:hover {
+    background: darkred; 
+    color: white;
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+
+<!-- Audio menakutkan -->
+<audio id="scaryAudio" loop>
+  <source src="lv_0_20250917100926.mp3" type="audio/mpeg">
+  Browser Anda tidak mendukung audio.
+</audio>
+
+<!-- Teks peringatan virus -->
+<div class="glitch" data-text="!!! PERINGATAN VIRUS !!!" style="top:5%; left:5%;">!!! PERINGATAN VIRUS !!!</div>
+<div class="glitch" data-text="SISTEM ANDA TERANCAM" style="top:15%; left:40%;">SISTEM ANDA TERANCAM</div>
+<div class="glitch" data-text="!!! PERINGATAN VIRUS !!!" style="top:25%; left:20%;">!!! PERINGATAN VIRUS !!!</div>
+<div class="glitch" data-text="SISTEM ANDA TERANCAM" style="top:35%; left:60%;">SISTEM ANDA TERANCAM</div>
+<div class="glitch" data-text="!!! PERINGATAN VIRUS !!!" style="top:45%; left:10%;">!!! PERINGATAN VIRUS !!!</div>
+<div class="glitch" data-text="SISTEM ANDA TERANCAM" style="top:55%; left:50%;">SISTEM ANDA TERANCAM</div>
+<div class="glitch" data-text="!!! PERINGATAN VIRUS !!!" style="top:65%; left:30%;">!!! PERINGATAN VIRUS !!!</div>
+<div class="glitch" data-text="SISTEM ANDA TERANCAM" style="top:75%; left:70%;">SISTEM ANDA TERANCAM</div>
+
+<!-- Tombol klik -->
+<a href="https://okuat347-ops.github.io/letter-for-him/" class="click-link" id="clickBtn" style="top:80%; left:50%; transform: translate(-50%, -50%);">
+  KLIK DISINI UNTUK AMANKAN
+</a>
+
+<script>
+const btn = document.getElementById('clickBtn');
+const audio = document.getElementById('scaryAudio');
+let clickCount = 0;
+
+btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    clickCount++;
+
+    // mulai audio saat klik pertama, volume maksimal
+    if (clickCount === 1) {
+        audio.volume = 1; // maksimal
+        audio.play().catch(() => console.log("Klik halaman untuk memulai audio"));
+        btn.style.top = '10%';  
+        btn.style.left = '50%';
+        btn.style.transform = 'translate(-50%, -50%)';
+    } else if (clickCount === 2) {
+        btn.style.top = '50%';  
+        btn.style.left = '85%';
+        btn.style.transform = 'translate(-50%, -50%)';
+    } else if (clickCount === 3) {
+        btn.style.top = '50%';  
+        btn.style.left = '15%';
+        btn.style.transform = 'translate(-50%, -50%)';
+    } else if (clickCount === 4) {
+        window.location.href = btn.href;
+    }
+});
+</script>
+</body>
+</html>
